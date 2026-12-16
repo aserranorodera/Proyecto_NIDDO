@@ -1,32 +1,80 @@
-schema: spec-driven
+# OpenSpec (Spec-Driven Development) Configuration
+# Proyecto: NIDDO
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+project:
+  name: NIDDO
+  description: "Aplicación web de gestión compartida del hogar (tareas, roles, gastos compartidos y planificación semanal)"
+  version: "1.0.0"
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+architecture:
+  pattern: "Monolito Modular / MVC RESTful"
+  layers:
+    - presentation # HTML5, CSS3, JS, Bootstrap
+    - controller   # Spring Web REST Controllers
+    - service      # Lógica de negocio y notificaciones SMTP
+    - repository   # Spring Data JPA / JDBC
+    - database     # MySQL 8.0
 
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+tech_stack:
+  frontend:
+    markup: "HTML5"
+    styling: "CSS3"
+    framework_css: "Bootstrap v5.3"
+    language: "JavaScript (ES6+)"
+    data_interchange: "JSON"
+  backend:
+    language: "Java v17 (LTS)"
+    framework: "Spring Boot v3.2"
+    build_tool: "Maven"
+    mail_service: "Servidor SMTP (Spring Boot Starter Mail)"
+    api_style: "RESTful API (JSON)"
+  database:
+    engine: "MySQL v8.0"
+    migrations: "Flyway" # Control de versiones de esquemas SQL
+  infrastructure:
+    containerization: "Docker v24 (Docker Compose)"
+    web_server: "Apache HTTP Server (Reverse Proxy)"
+
+quality_and_testing:
+  unit_testing:
+    backend:
+      - "JUnit 5 (Jupiter)"
+      - "Mockito"
+      - "AssertJ"
+    frontend:
+      - "Jest"
+  integration_testing:
+    - "Spring Boot Test (@SpringBootTest, MockMvc)"
+    - "Testcontainers (MySQL v8.0)"
+  code_quality_and_linting:
+    backend:
+      - "Checkstyle (Google Java Style Guide)"
+      - "SpotBugs"
+      - "SonarQube / SonarLint"
+    frontend:
+      - "ESLint"
+      - "Prettier"
+      - "Stylelint"
+  code_coverage:
+    backend: "JaCoCo (Umbral mínimo recomendado: 80%)"
+    frontend: "Istanbul / Jest Coverage"
+  api_documentation:
+    - "SpringDoc OpenAPI 3 (Swagger UI)"
+
+best_practices:
+  conventions:
+    commits: "Conventional Commits (feat, fix, docs, style, refactor, test, chore)"
+    branching: "GitFlow / Trunk-Based Development"
+    naming:
+      java: "PascalCase para clases, camelCase para métodos/variables, UPPER_SNAKE_CASE para constantes"
+      database: "snake_case para tablas y columnas"
+      frontend: "kebab-case para archivos y clases CSS, camelCase para JS"
+  security:
+    - "Spring Security (Control de acceso basado en roles: Admin, Adulto Limitado, Hijo)"
+    - "Validación de entradas con Jakarta Bean Validation (@Valid)"
+    - "Gestión de secretos y credenciales SMTP/BD mediante variables de entorno (.env)"
+    - "Protección contra XSS, CSRF e inyección SQL (Prepared Statements / JPA)"
+  sdd_rules:
+    - "Toda nueva funcionalidad debe definirse en una especificación OpenSpec antes de implementar código"
+    - "Los contratos de API (endpoints, payloads JSON y códigos HTTP) son la fuente de verdad"
+    - "Ningún Pull Request se aprueba sin superar las pruebas unitarias y las reglas de Checkstyle/ESLint"
